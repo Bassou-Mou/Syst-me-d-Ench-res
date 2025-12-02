@@ -23,13 +23,13 @@ public class VenteImpl extends UnicastRemoteObject implements Vente {
     @Override
     public synchronized void encherir(double montant, Acheteur a) throws RemoteException {
         String pseudo = a.getPseudo();
-        System.out.println("Offre reçue de " + pseudo + " : " + montant);
+        System.out.println("Offre recue de " + pseudo + " : " + montant);
         if (montant > prixActuel) {
             this.prixActuel = montant;
             this.dernierEncherreur = pseudo;
             notifierToutLeMonde();
         }else{
-            System.out.println("-> Offre rejetée (trop basse).");
+            System.out.println("-> Offre rejetee (trop basse).");
             throw new RemoteException("Offre invalide ! Le prix actuel est de " + prixActuel);
         }
     }
@@ -55,7 +55,7 @@ public class VenteImpl extends UnicastRemoteObject implements Vente {
         try{
             LocateRegistry.createRegistry(1099);
             Naming.rebind("VenteService", new VenteImpl());
-            System.out.println("Salle des ventes ouverte. Mise à prix : 0€");
+            System.out.println("Salle des ventes ouverte. Mise à prix : 0.0€");
         } catch (Exception e) {
             e.printStackTrace();        }
     }
